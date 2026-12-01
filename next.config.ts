@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,12 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    // For now, product images live in /public/images and need no entry here.
+    // When images move to a CDN/storage bucket, add its host, e.g.:
+    // { protocol: "https", hostname: "res.cloudinary.com", pathname: "/<cloud-name>/**" }
+    remotePatterns: [],
   },
 };
 
